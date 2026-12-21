@@ -14,7 +14,7 @@ frames = int(total * fps)
 sr = 48000
 with wave.open(str(pub / "2026-12-22-000.wav"), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-    w.writeframes(b"".join(struct.pack("<h", int(2000 * math.sin(i / 40) * (1 if (i // sr) % 2 else 0.2))) for i in range(int(sr * total))))
+    w.writeframes(b"".join(struct.pack("<h", 0) for i in range(int(sr * total))))
 beats = [
     {"text": "영어, 어렵게\n느껴지셨죠?", "props": ["question", "bubble"], "pose": "shrug", "a": 0.0, "b": 2.0},
     {"text": "하루 한 문장이면\n충분해요!", "props": ["pencil", "book", "check"], "pose": "point", "a": 2.0, "b": 4.0},

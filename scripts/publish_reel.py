@@ -25,7 +25,6 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-GRAPH = "https://graph.instagram.com/v21.0"
 
 
 def find_env(explicit):
@@ -47,6 +46,29 @@ def load_env(path):
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
     return env
+
+
+def _graph_host():
+    """Instagram-Login tokens (IGAA...) use graph.instagram.com; Facebook-Login tokens (EA...) use graph.facebook.com."""
+    import os
+    t = os.environ.get("IG_ACCESS_TOKEN", "")
+    if not t:
+        try:
+            t = load_env(find_env(None)).get("IG_ACCESS_TOKEN", "")
+        except SystemExit:
+            t = ""
+    return "graph.facebook.com" if t.startswith("EA") else "graph.instagram.com"
+
+
+GRAPH = f"https://{_graph_host()}/v21.0"
+
+
+def whoami(token, uid):
+    """-> {"user_id", "username"} for either token type."""
+    if "graph.facebook.com" in GRAPH:
+        r = call("GET", f"{GRAPH}/{uid}?" + urllib.parse.urlencode({"fields": "id,username", "access_token": token}))
+        return {"user_id": r.get("id"), "username": r.get("username")}
+    return call("GET", f"{GRAPH}/me?" + urllib.parse.urlencode({"fields": "user_id,username", "access_token": token}))
 
 
 def call(method, url, params=None):
@@ -74,9 +96,16 @@ def gh(*args, check=True):
 def check_url(url, want_video):
     """Follow redirects like a fetcher would and report what Instagram will see."""
     req = urllib.request.Request(url, method="GET", headers={"Range": "bytes=0-1023"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        ctype = r.headers.get("Content-Type", "")
-        final = r.geturl()
+    for attempt in range(6):  # a fresh release asset can 404 for a few seconds
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                ctype = r.headers.get("Content-Type", "")
+                final = r.geturl()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 404 or attempt == 5:
+                raise
+            time.sleep(5)
     host = urllib.parse.urlparse(final).netloc
     print(f"  url check: final host={host} content-type={ctype}")
     if want_video and not ctype.startswith(("video/", "application/octet-stream", "binary/")):
@@ -109,8 +138,7 @@ def main():
     if not token or not uid.isdigit():
         sys.exit("IG_ACCESS_TOKEN / numeric IG_USER_ID missing in .env")
 
-    me = call("GET", f"{GRAPH}/me?" + urllib.parse.urlencode(
-        {"fields": "user_id,username", "access_token": token}))
+    me = whoami(token, uid)
     if str(me.get("user_id")) != uid:
         sys.exit("IG_USER_ID does not match the token's account")
 

@@ -55,7 +55,7 @@ def main():
         print("\nlatest Instagram posts:")
         for m in data:
             ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(KST)
-            first = (m.get("caption") or "").splitlines()[0][:40]
+            first = ((m.get("caption") or "").splitlines() or [""])[0][:40]
             print(f"  {ts:%m-%d %H:%M}  {m['permalink']}  {first}")
     else:
         print("\n(no IG token in .env; skipped Instagram check)")

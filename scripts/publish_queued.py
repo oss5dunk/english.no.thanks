@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from publish_reel import GRAPH, call, check_url  # noqa: E402
+from publish_reel import GRAPH, call, check_url, whoami  # noqa: E402
 
 
 def gh_api(path, *args, binary_to=None):
@@ -70,11 +70,11 @@ def main():
         if need not in assets:
             sys.exit(f"release {tag} is missing asset {need}")
 
-    me = call("GET", f"{GRAPH}/me?" + urllib.parse.urlencode({"fields": "user_id,username", "access_token": token}))
+    me = whoami(token, uid)
     if str(me.get("user_id")) != uid:
         sys.exit("IG_USER_ID does not match the token's account")
     if a.min_gap_hours > 0:
-        latest = call("GET", f"{GRAPH}/me/media?" + urllib.parse.urlencode(
+        latest = call("GET", f"{GRAPH}/{uid}/media?" + urllib.parse.urlencode(
             {"fields": "timestamp", "limit": 1, "access_token": token})).get("data", [])
         if latest:
             ts = datetime.strptime(latest[0]["timestamp"], "%Y-%m-%dT%H:%M:%S%z")

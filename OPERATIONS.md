@@ -16,16 +16,18 @@
 
 1. 인스타 계정을 **프로페셔널(비즈니스/크리에이터)** 계정으로 전환
 2. https://developers.facebook.com 에서 앱 생성, 제품 **Instagram** 추가 (Instagram API with Instagram Login), 위 계정을 테스터/역할로 추가
-3. 앱 대시보드에서 토큰 생성 후 **장기 토큰(60일)** 으로 교환
+3. 토큰 생성 (시스템 사용자 토큰이면 만료 없음, 일반 사용자 토큰은 장기 토큰(60일)으로 교환)
 4. `.env`에 `IG_ACCESS_TOKEN`, `IG_USER_ID`, `IG_APP_ID`, `IG_APP_SECRET`, `IG_TOKEN_ISSUED` 입력
 5. 확인: `python scripts/refresh_token.py --check`
 6. GitHub Secrets 등록 (값은 파이프 말고 `--body`로):
-   `python scripts/refresh_token.py --push-secret` 와 `gh secret set IG_USER_ID --repo oss5dunk/english.no.thanks --body <숫자>`
+   `python scripts/refresh_token.py --push-secret` (IG_ACCESS_TOKEN, IG_USER_ID 둘 다 등록)
 
-## 토큰 갱신 (60일마다)
+## 토큰
 
-- 만료 전에 `python scripts/refresh_token.py`(`.env` 갱신) → `python scripts/refresh_token.py --push-secret`(Secrets 갱신).
-- 발급일은 `.env`의 `IG_TOKEN_ISSUED`에 기록됩니다. 만료 약 7일 전에 갱신하세요.
+- 현재 토큰은 Facebook Login 방식(`EA...`)의 **시스템 사용자 토큰**이라 만료되지 않습니다 (`python scripts/refresh_token.py --check` 에서 `expires=never`).
+  이 토큰이면 `graph.facebook.com`을 쓰고, 스크립트가 토큰 앞글자(`EA`/`IGAA`)로 자동 선택합니다.
+- 만료되는 토큰(`type=USER`)이면 `python scripts/refresh_token.py`로 갱신한 뒤 `--push-secret`으로 Secrets에 반영하세요.
+- `.env`의 `IG_TOKEN_ISSUED`는 발급일 메모용입니다.
 
 ## 영상 제작 (로컬 PC)
 
