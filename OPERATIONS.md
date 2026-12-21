@@ -1,0 +1,56 @@
+# english.no.thanks 운영 메모
+
+인스타그램에 쉬운 영어 릴스를 24시간 간격으로 1편씩 자동 게시합니다. 비밀 값은 이 문서에 없습니다(로컬 `.env`와 저장소 Secrets에만 있음).
+
+## 자동 게시 (GitHub Actions)
+
+- 워크플로 `.github/workflows/publish-reel.yml` → `scripts/publish_queued.py`
+- 15분마다(매시 7,22,37,52분) 확인하고, 마지막 게시 후 24시간이 지났을 때만 1편 게시합니다. 예약 실행은 가끔 지연되거나 누락됩니다.
+- **대기열** = 이 저장소의 *초안(Draft) 릴리스* `reel-<이름>`. 이름순으로 1개씩 게시하고, 게시 후 릴리스와 태그는 삭제됩니다. 실패하면 초안으로 되돌아가 다음 실행에서 재시도합니다.
+- 영상 추가: `python scripts/queue_reel.py <이름>` (`--version 2`로 특정 버전)
+- 수동 실행: GitHub > Actions > publish-reel > Run workflow (dry run 해제)
+- 상태 확인: `python scripts/check_status.py`
+- 게시 중 영상 파일이 잠깐 공개되므로 저장소는 공개여야 합니다.
+
+## 인스타그램 계정 연결 (한 번만)
+
+1. 인스타 계정을 **프로페셔널(비즈니스/크리에이터)** 계정으로 전환
+2. https://developers.facebook.com 에서 앱 생성, 제품 **Instagram** 추가 (Instagram API with Instagram Login), 위 계정을 테스터/역할로 추가
+3. 앱 대시보드에서 토큰 생성 후 **장기 토큰(60일)** 으로 교환
+4. `.env`에 `IG_ACCESS_TOKEN`, `IG_USER_ID`, `IG_APP_ID`, `IG_APP_SECRET`, `IG_TOKEN_ISSUED` 입력
+5. 확인: `python scripts/refresh_token.py --check`
+6. GitHub Secrets 등록 (값은 파이프 말고 `--body`로):
+   `python scripts/refresh_token.py --push-secret` 와 `gh secret set IG_USER_ID --repo oss5dunk/english.no.thanks --body <숫자>`
+
+## 토큰 갱신 (60일마다)
+
+- 만료 전에 `python scripts/refresh_token.py`(`.env` 갱신) → `python scripts/refresh_token.py --push-secret`(Secrets 갱신).
+- 발급일은 `.env`의 `IG_TOKEN_ISSUED`에 기록됩니다. 만료 약 7일 전에 갱신하세요.
+
+## 영상 제작 (로컬 PC)
+
+- 기획(선택): `youtube-to-reels` 스킬의 `plan.py` (Gemini, 무료 한도 하루 약 20회). 오류 503은 재시도, 429는 다음 날.
+- 음성: `export_doodle.py` → qwen3-tts(CPU, 한 편에 약 10~15분), 내 목소리 복제. 문장 끝이 잘리지 않게 더미 단어를 붙였다가 잘라냅니다.
+- 렌더: `render_reel.py <이름> --doodle` → `media/drafts/<이름>/vN.mp4` (다시 렌더해도 이전 버전 유지) + `thumbnail.png`
+- 썸네일 제목은 두 줄, 한 줄 한글 약 9자 이하. 넘치면 렌더가 오류로 멈춥니다. 큐에 넣기 전에 `thumbnail.png`를 확인하세요. 이미 올라간 릴스의 커버는 API로 못 바꿉니다.
+- 화면 하단(viewBox y≈590 아래)은 제목 카드에 가려질 수 있습니다.
+- 스모크 테스트: `python scripts/make_sample.py` 후 `npx remotion still src/index.ts Doodle-2026-12-22-000 out.png --frame=130`
+
+## 폴더 구조
+
+```
+D:\Claude\english.no.thanks\
+  .env             비밀값 (커밋 금지)
+  src\ scripts\ plans\ public\   프로젝트
+  media\drafts\<이름>\   v1.mp4 v2.mp4 … , caption.txt, thumbnail.png
+  media\ready\     대기열에 넣은 최종본
+  media\posted\    게시 끝난 파일
+  media\cache\     TTS 캐시 등 (삭제 가능)
+  inbox\ keep\     내가 넣는 자료 / 지우면 안 되는 원본 (git 제외)
+```
+
+정리: `python scripts/cleanup_media.py`(미리보기) → `--apply`.
+
+## 노션
+
+정리 페이지: https://app.notion.com/p/_2-436550b01cec80bf8ad4cf6864da7d6b

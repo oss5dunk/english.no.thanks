@@ -1,0 +1,4 @@
+numpy
+imageio-ffmpeg
+soundfile
+google-genai==2.29.0

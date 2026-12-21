@@ -1,0 +1,32 @@
+# Secrets - never commit (auto-push hook runs `git add -A`)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Voice sample / personal assets (repo is public)
+ref_voice.*
+assets-private/
+keep/
+inbox/
+
+# Local media (large)
+media/
+
+# Remotion
+node_modules/
+out/
+dist/
+public/*.wav
+public/20*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+tts-venv/
+
+# OS
+.DS_Store
+Thumbs.db
