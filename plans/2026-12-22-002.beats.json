@@ -1,13 +1,104 @@
 {
- "title": "내 차 시트가 가죽이에요",
+ "title": "내 친구는 목소리가 좋아요",
  "scenes": [
-  {"beats": [{"text": "새로 산 내 차는\n시트가 가죽이에요.\n영어로는요?", "props": ["bubble", "question"], "pose": "shrug"}]},
-  {"beats": [{"text": "시트를 맨 앞에 두고\n말하면 한국식 영어가\n돼요.", "props": ["T:시트:red", "arrowdown"], "pose": "shrug"}]},
-  {"beats": [{"text": "이번에도 주인공은\n내 새 차예요.\n차를 먼저 말해요.", "props": ["T:차:blue", "arrowright"], "pose": "point"}]},
-  {"beats": [{"text": "My new car,\n내 새 차는요.", "props": ["bubble2", "book"], "pose": "point", "say": "마이 뉴 카, 내 새 차는요."}]},
-  {"beats": [{"text": "그다음에 가진 것을\nhas로 이어 주세요.", "props": ["T:has:blue", "arrowright"], "pose": "pocket", "say": "그다음에 가진 것을 해즈로 이어 주세요."}]},
-  {"beats": [{"text": "My new car\nhas leather seats.", "props": ["bubble2", "check"], "pose": "point", "say": "마이 뉴 카 해즈 레더 시츠."}]},
-  {"beats": [{"text": "뜻은 내 새 차는\n가죽 시트를\n가지고 있다예요.", "props": ["book", "bulb"], "pose": "think"}]},
-  {"beats": [{"text": "정리해요.\n물건의 특징을 말할 땐\n물건 먼저, has나 have!", "props": ["bulb", "check"], "pose": "point", "say": "정리해요. 물건의 특징을 말할 땐 물건 먼저, 해즈나 해브!"}]}
+  {
+   "beats": [
+    {
+     "text": "내 친구는\n목소리가 좋아요.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "목소리를 주어로 잡으면\n한국말 순서를\n따라가게 돼요.",
+     "props": [
+      "T:목소리:red",
+      "arrowdown"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "이번에도 주인공은\n사람이에요.\n친구를 먼저 말해요.",
+     "props": [
+      "T:친구:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "My friend has\na nice voice.",
+     "props": [
+      "T:has:blue",
+      "check"
+     ],
+     "pose": "point",
+     "say": "마이 프렌드 해즈 어 나이스 보이스."
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "뜻은 내 친구는\n목소리가\n좋다예요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "성격이나 생김새의\n특징도\n똑같이 말할 수 있어요.",
+     "props": [
+      "people",
+      "check"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "She has\nbright eyes.",
+     "props": [
+      "people",
+      "T:has:blue"
+     ],
+     "pose": "point",
+     "say": "쉬 해즈 브라이트 아이즈."
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\n사람을 먼저,\n특징은 has 뒤에!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point",
+     "say": "정리해요. 사람을 먼저, 특징은 해즈 뒤에!"
+    }
+   ]
+  }
  ]
 }
