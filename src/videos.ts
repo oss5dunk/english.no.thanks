@@ -21,4 +21,12 @@ export const VIDEOS: readonly VideoEntry[] = [
     name: "2026-12-22-000",
     thumb: { kicker: "쉬운 영어 60초", line1: "영어 첫걸음", line2: "이렇게 쉬워요", props: ["abc", "bubble"], pose: "point", tagline: "Hello · 인사말" },
   },
+  {
+    name: "2026-12-22-001",
+    thumb: { kicker: "쉬운 영어 60초", line1: "컵에 손잡이가", line2: "있다고? has!", props: ["bubble2", "book"], pose: "point", tagline: "This cup has a handle" },
+  },
+  {
+    name: "2026-12-22-002",
+    thumb: { kicker: "쉬운 영어 60초", line1: "내 차 시트가", line2: "가죽이에요", props: ["bubble2", "check"], pose: "pocket", tagline: "My new car has leather seats" },
+  },
 ];
