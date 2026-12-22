@@ -1,0 +1,13 @@
+{
+ "title": "컵에 손잡이가 있어요",
+ "scenes": [
+  {"beats": [{"text": "이 컵은 손잡이가\n특이해요.\n영어로 어떻게 말할까요?", "props": ["bubble", "question"], "pose": "shrug"}]},
+  {"beats": [{"text": "한국말처럼 손잡이를\n맨 앞에 두면\n영어는 어색해져요.", "props": ["T:손잡이:red", "arrowdown"], "pose": "shrug"}]},
+  {"beats": [{"text": "영어는 주인공이 되는\n물건을 먼저 말해요.\n여기서는 컵이에요.", "props": ["T:컵:blue", "arrowright"], "pose": "point"}]},
+  {"beats": [{"text": "그리고 가지고 있다는\n뜻의 have를\n붙여 주세요.", "props": ["book", "T:have:blue"], "pose": "point", "say": "그리고 가지고 있다는 뜻의 해브를 붙여 주세요."}]},
+  {"beats": [{"text": "This cup has\na handle.", "props": ["bubble2", "check"], "pose": "point", "say": "디스 컵 해즈 어 핸들."}]},
+  {"beats": [{"text": "뜻은 이 컵은\n손잡이를 가지고 있다예요.", "props": ["book", "bulb"], "pose": "think"}]},
+  {"beats": [{"text": "주어가 he, she, it이면\nhave 대신 has를 써요.", "props": ["T:has:blue", "check"], "pose": "pocket", "say": "주어가 히, 쉬, 잇이면 해브 대신 해즈를 써요."}]},
+  {"beats": [{"text": "정리해요.\n물건이 주인공,\n그다음 have나 has!", "props": ["bulb", "check"], "pose": "point", "say": "정리해요. 물건이 주인공, 그다음 해브나 해즈!"}]}
+ ]
+}

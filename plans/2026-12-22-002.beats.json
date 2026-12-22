@@ -1,0 +1,13 @@
+{
+ "title": "내 차 시트가 가죽이에요",
+ "scenes": [
+  {"beats": [{"text": "새로 산 내 차는\n시트가 가죽이에요.\n영어로는요?", "props": ["bubble", "question"], "pose": "shrug"}]},
+  {"beats": [{"text": "시트를 맨 앞에 두고\n말하면 한국식 영어가\n돼요.", "props": ["T:시트:red", "arrowdown"], "pose": "shrug"}]},
+  {"beats": [{"text": "이번에도 주인공은\n내 새 차예요.\n차를 먼저 말해요.", "props": ["T:차:blue", "arrowright"], "pose": "point"}]},
+  {"beats": [{"text": "My new car,\n내 새 차는요.", "props": ["bubble2", "book"], "pose": "point", "say": "마이 뉴 카, 내 새 차는요."}]},
+  {"beats": [{"text": "그다음에 가진 것을\nhas로 이어 주세요.", "props": ["T:has:blue", "arrowright"], "pose": "pocket", "say": "그다음에 가진 것을 해즈로 이어 주세요."}]},
+  {"beats": [{"text": "My new car\nhas leather seats.", "props": ["bubble2", "check"], "pose": "point", "say": "마이 뉴 카 해즈 레더 시츠."}]},
+  {"beats": [{"text": "뜻은 내 새 차는\n가죽 시트를\n가지고 있다예요.", "props": ["book", "bulb"], "pose": "think"}]},
+  {"beats": [{"text": "정리해요.\n물건의 특징을 말할 땐\n물건 먼저, has나 have!", "props": ["bulb", "check"], "pose": "point", "say": "정리해요. 물건의 특징을 말할 땐 물건 먼저, 해즈나 해브!"}]}
+ ]
+}
