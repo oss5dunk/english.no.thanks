@@ -29,4 +29,8 @@ export const VIDEOS: readonly VideoEntry[] = [
     name: "2026-12-22-002",
     thumb: { kicker: "쉬운 영어 60초", line1: "친구 목소리가", line2: "좋아? has!", props: ["T:has:blue", "check"], pose: "pocket", tagline: "My friend has a nice voice" },
   },
+  {
+    name: "2026-12-24-001",
+    thumb: { kicker: "쉬운 영어 60초", line1: "가방에 지퍼가", line2: "없어요? 영어로", props: ["T:have:blue", "question"], pose: "shrug", tagline: "This bag doesn't have a zipper" },
+  },
 ];

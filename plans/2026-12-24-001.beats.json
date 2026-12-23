@@ -1,0 +1,118 @@
+{
+ "title": "이 가방은 지퍼가 없어요",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "이 가방은\n지퍼가 없어요.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "지퍼가 없다고 하면\nThere is no부터\n떠올리기 쉬워요.",
+     "props": [
+      "T:지퍼:red",
+      "question"
+     ],
+     "pose": "shrug",
+     "say": "지퍼가 없다고 하면 데어 이즈 노부터 떠올리기 쉬워요."
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "이번에도\n전체인 가방을\n먼저 말해요.",
+     "props": [
+      "T:가방:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "This bag doesn't\nhave a zipper.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point",
+     "say": "디스 백 더즌트 해브 어 지퍼."
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "뜻은 이 가방은\n지퍼가\n없다예요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "없는 특징은\ndoesn't have로\n말하면 돼요.",
+     "props": [
+      "T:doesn't:red",
+      "T:have:blue"
+     ],
+     "pose": "pocket",
+     "say": "없는 특징은 더즌트 해브로 말하면 돼요."
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "My room doesn't\nhave a window.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point",
+     "say": "마이 룸 더즌트 해브 어 윈도우."
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "내 방은\n창문이 없어요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\n전체를 먼저,\n없으면 doesn't have!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point",
+     "say": "정리해요. 전체를 먼저, 없으면 더즌트 해브!"
+    }
+   ]
+  }
+ ]
+}
