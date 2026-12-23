@@ -38,6 +38,8 @@
 - 화면 하단(viewBox y≈590 아래)은 제목 카드에 가려질 수 있습니다.
 - 스모크 테스트: `python scripts/make_sample.py` 후 `npx remotion still src/index.ts Doodle-2026-12-22-000 out.png --frame=130`
 
+- 대본 규칙: 원본 영상의 예문은 그대로 쓰지 않고 같은 쓰임의 새 문장으로 씁니다. 한글 뜻은 형용사까지 영어 문장과 맞춥니다. 캡션에 AI 음성 표기는 넣지 않습니다(내 목소리).
+- TTS가 더미 단어를 빼먹으면 문장 중간 쉼을 끝으로 보고 뒷말이 잘릴 수 있습니다. 렌더 후 장면 길이를 원본 wav와 비교하거나 받아쓰기로 확인하세요.
 - 장면 사이 무음 `GAP`은 0.65초(`export_doodle.py`), 대본은 한 문장에 한 장면으로 씁니다. 영어 문장은 `say`에 한글 발음을 적습니다.
 - 이 PC는 fp32 TTS가 RAM 부족으로 segfault(access violation)가 납니다. 먼저 남은 `tts.py` 프로세스와 큰 프로그램을 끄고(여유 RAM 약 7GB 필요), 안 되면 `tts.py`의 dtype을 `torch.bfloat16`으로 바꿔 돌립니다. 장면당 2~3분, 한 편 약 25분이 걸립니다.
 - 긴 TTS는 터미널과 분리해서(`Start-Process`) 돌려야 중간에 끊기지 않습니다.
