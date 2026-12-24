@@ -1,0 +1,101 @@
+{
+ "title": "여행 정말 즐거웠어",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "우리 여행\n정말 즐거웠어.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "여행을 주어로\n잡는 방법만\n떠올리기 쉬워요.",
+     "props": [
+      "T:여행:red",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "내가 겪은 일은\n나를 먼저\n말할 수 있어요.",
+     "props": [
+      "people",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "We had\na great trip.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "경험도\n내 삶 안에 두는\n거예요.",
+     "props": [
+      "T:had:blue",
+      "bulb"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I had\na long day.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "오늘 정말\n긴 하루였어.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\n겪은 일은\nhad!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

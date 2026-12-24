@@ -20,6 +20,7 @@ Differences from the old export_remotion.py (which made the narration sound chop
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -43,6 +44,25 @@ BGM_DB = -21  # BGM level relative to the narration RMS
 
 def say_of(b):
     return b.get("say", b["text"]).replace(chr(10), " ")
+
+
+def lang_of(say):
+    """English pronunciation must be native: never write English as Hangul in `say`.
+    Pure English -> English voice, mixed Korean/English -> Auto, else Korean."""
+    if not re.search(r"[A-Za-z]", say):
+        return "Korean"
+    return "Auto" if re.search(r"[가-힣]", say) else "English"
+
+
+def run_tts(items, cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    jf = cache / "items.json"
+    jf.write_text(json.dumps([{"id": i, "text": t, "language": l} for i, t, l in items], ensure_ascii=False), encoding="utf-8")
+    venv = Path.home() / ".claude" / "skills" / "qwen3-tts"
+    subprocess.run([str(venv / ".venv" / "Scripts" / "python.exe"), str(venv / "scripts" / "tts.py"),
+                    "--ref-audio", str(SKILL / "assets" / "ref_voice.wav"), "--ref-text-file", str(SKILL / "assets" / "ref_voice.txt"),
+                    "--items", str(jf), "--outdir", str(cache)], check=True,
+                   env=dict(os.environ, PYTHONIOENCODING="utf-8"))
 
 
 def weight(say):
@@ -108,11 +128,13 @@ def main():
     cache = Path(a.cache)
     items = []
     for si, sc in enumerate(plan["scenes"]):
-        text = " ".join(mr.tts_text(say_of(b)) for b in sc["beats"]) + DUMMY
+        say = " ".join(say_of(b) for b in sc["beats"])
+        lang = lang_of(say)
+        text = say + (" Okay." if lang == "English" else DUMMY)
         sc["_say"] = text
-        sc["_id"] = mr.sent_id("dd", si, 0, text)
-        items.append((sc["_id"], text))
-    mr.run_tts(items, str(cache), str(SKILL / "assets" / "ref_voice.wav"), str(SKILL / "assets" / "ref_voice.txt"))
+        sc["_id"] = mr.sent_id("dd", si, 0, text if lang == "Korean" else f"{lang}|{text}")
+        items.append((sc["_id"], text, lang))
+    run_tts(items, cache)
 
     track = np.zeros(int(LEAD * SR), dtype=np.float32)
     beats = []

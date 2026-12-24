@@ -1,0 +1,101 @@
+{
+ "title": "동생한테 전화하라고 할게",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "동생한테\n전화하라고 할게.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I'll tell him\nto call you.\n이것도 맞아요.",
+     "props": [
+      "bubble",
+      "check"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "have로는\n더 짧게\n말할 수 있어요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I'll have my brother\ncall you.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "사람 뒤에는\nto 없이\n동사를 바로 써요.",
+     "props": [
+      "T:to:red",
+      "arrowdown"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "She had her daughter\nwater the plants.",
+     "props": [
+      "T:had:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "그녀는 딸에게\n화분에 물을\n주게 했어요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\nhave, 사람,\n그다음 동사원형!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

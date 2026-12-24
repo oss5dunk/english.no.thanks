@@ -31,6 +31,30 @@ export const VIDEOS: readonly VideoEntry[] = [
   },
   {
     name: "2026-12-24-001",
-    thumb: { kicker: "쉬운 영어 60초", line1: "가방에 지퍼가", line2: "없어요? 영어로", props: ["T:have:blue", "question"], pose: "shrug", tagline: "This bag doesn't have a zipper" },
+    thumb: { kicker: "쉬운 영어 60초", line1: "지퍼가 없어", line2: "no만 알아?", props: ["question"], pose: "shrug", tagline: "This bag ___ a zipper." },
+  },
+  {
+    name: "2026-12-25-001",
+    thumb: { kicker: "쉬운 영어 60초", line1: "점심 먹었어?", line2: "eat만 알아?", props: ["question"], pose: "shrug", tagline: "Did you ___ lunch?" },
+  },
+  {
+    name: "2026-12-25-002",
+    thumb: { kicker: "쉬운 영어 60초", line1: "여행 즐거웠어", line2: "was만 써?", props: ["question"], pose: "think", tagline: "We ___ a great trip." },
+  },
+  {
+    name: "2026-12-25-003",
+    thumb: { kicker: "쉬운 영어 60초", line1: "할 일이 있어", line2: "must 말고?", props: ["document"], pose: "think", tagline: "I ___ a report ___ write." },
+  },
+  {
+    name: "2026-12-25-004",
+    thumb: { kicker: "쉬운 영어 60초", line1: "창문 열어 뒀어", line2: "open만 알아?", props: ["question"], pose: "shrug", tagline: "I ___ the window open." },
+  },
+  {
+    name: "2026-12-25-005",
+    thumb: { kicker: "쉬운 영어 60초", line1: "전화하라 할게", line2: "to 빼야 돼?", props: ["people"], pose: "think", tagline: "I'll ___ him call you." },
+  },
+  {
+    name: "2026-12-25-006",
+    thumb: { kicker: "쉬운 영어 60초", line1: "머리 잘랐어", line2: "직접 잘랐어?", props: ["question"], pose: "shrug", tagline: "I ___ my hair ___." },
   },
 ];

@@ -1,0 +1,101 @@
+{
+ "title": "써야 할 보고서가 있어",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "써야 할\n보고서가 있어.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "해야 한다고\nmust부터\n떠올리기 쉬워요.",
+     "props": [
+      "T:must:red",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "먼저 보고서를\n내 영역에 둬요.",
+     "props": [
+      "document",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I have a report\nto write.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "뒤에 to를 붙이면\n할 일이\n따라와요.",
+     "props": [
+      "T:to:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I have a bus\nto catch.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "나 타야 할\n버스가 있어.",
+     "props": [
+      "clock",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\nhave, 대상,\n그다음 to!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

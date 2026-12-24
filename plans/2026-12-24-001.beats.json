@@ -21,8 +21,7 @@
       "T:지퍼:red",
       "question"
      ],
-     "pose": "shrug",
-     "say": "지퍼가 없다고 하면 데어리즈 노우로 시작하기 쉬워요."
+     "pose": "shrug"
     }
    ]
   },
@@ -46,8 +45,7 @@
       "T:have:blue",
       "check"
      ],
-     "pose": "point",
-     "say": "디스 백 더즌트 해브 어 지퍼."
+     "pose": "point"
     }
    ]
   },
@@ -71,8 +69,7 @@
       "T:doesn't:red",
       "T:have:blue"
      ],
-     "pose": "pocket",
-     "say": "없는 특징은 더즌트 해브로 말하면 돼요."
+     "pose": "pocket"
     }
    ]
   },
@@ -84,8 +81,7 @@
       "T:have:blue",
       "check"
      ],
-     "pose": "point",
-     "say": "마이 룸 더즌트 해브 어 윈도우."
+     "pose": "point"
     }
    ]
   },
@@ -109,8 +105,7 @@
       "bulb",
       "check"
      ],
-     "pose": "point",
-     "say": "정리해요. 전체를 먼저, 없으면 더즌트 해브!"
+     "pose": "point"
     }
    ]
   }

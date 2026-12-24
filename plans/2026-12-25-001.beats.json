@@ -1,0 +1,113 @@
+{
+ "title": "점심 먹었어?",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "점심 먹었어?\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "먹는 거니까\neat만 떠올리기\n쉬워요.",
+     "props": [
+      "T:eat:red",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "원어민은 have도\n정말 자주 써요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "Did you have\nlunch?",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "have는\n내 영역 안에 두는\n그림이에요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "몸 안에 두면\n먹다, 마시다가\n돼요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "Let's have\nsome tea.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "우리 차 좀 마시자.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\n먹고 마실 때도\nhave!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

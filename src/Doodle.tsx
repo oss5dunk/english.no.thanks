@@ -456,21 +456,23 @@ export const DoodleThumb: React.FC<{
   readonly tagline: string;
 }> = ({ kicker, line1, line2, props, pose, tagline }) => {
   const size = titleSize(line1, line2);
-  const k = Math.min(2, 560 / props.reduce((acc, p) => acc + unitW(p), 0));
+  const k = Math.min(2.3, 520 / props.reduce((acc, p) => acc + unitW(p), 0));
+  const tagSize = Math.min(84, Math.floor(880 / emWidth(tagline)));
+  // Instagram's profile grid crops the cover to the middle, so everything stays within y 260..1660.
   return (
-    <AbsoluteFill style={{ fontFamily, backgroundColor: BG, backgroundImage: "radial-gradient(circle at 50% 40%, #fafafa 0, #f4f4f4 40%, #ececec 100%)" }}>
-      <div style={{ position: "absolute", top: 290, left: 70, fontSize: 60, fontWeight: 700, color: "#777" }}>{kicker}</div>
-      <div style={{ position: "absolute", top: 370, left: 70, right: 70, lineHeight: 1.18, whiteSpace: "nowrap", fontWeight: 700 }}>
+    <AbsoluteFill style={{ fontFamily, backgroundColor: "#ffd60a" }}>
+      <div style={{ position: "absolute", top: 270, left: 70, fontSize: 54, fontWeight: 700, color: "#fff", background: INK, borderRadius: 40, padding: "6px 36px" }}>{kicker}</div>
+      <div style={{ position: "absolute", top: 400, left: 70, right: 70, lineHeight: 1.22, whiteSpace: "nowrap", fontWeight: 700 }}>
         <div style={{ fontSize: size, color: INK }}>{line1}</div>
-        <div style={{ fontSize: size, color: RED }}>{line2}</div>
+        <div style={{ fontSize: size, color: "#fff", background: RED, display: "inline-block", padding: "0 22px", marginLeft: -22, transform: "rotate(-2deg)" }}>{line2}</div>
       </div>
-      <div style={{ position: "absolute", left: 470, width: 560, top: 1180 - 100 * k, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 880, textAlign: "center", fontSize: tagSize, fontWeight: 700, color: INK, background: "#fff", border: `8px solid ${INK}`, borderRadius: 36, padding: "30px 0", boxShadow: `14px 14px 0 ${INK}` }}>{tagline}</div>
+      <div style={{ position: "absolute", left: 500, width: 520, top: 1360 - 100 * k, display: "flex", alignItems: "center", justifyContent: "center" }}>
         {props.map((p, i) => (
           <PropView key={`${p}${i}`} name={p} k={k} delay={0} />
         ))}
       </div>
-      <Character pose={pose} amp={0} top={950} left={40} scale={1.3} />
-      <div style={{ position: "absolute", left: 70, top: 790, fontSize: 70, fontWeight: 700, color: INK, background: "linear-gradient(transparent 55%, #ffe36b 55%)", padding: "0 14px" }}>{tagline}</div>
+      <Character pose={pose} amp={0} top={1100} left={40} scale={1.2} />
     </AbsoluteFill>
   );
 };

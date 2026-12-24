@@ -1,0 +1,101 @@
+{
+ "title": "미용실에서 머리 잘랐어",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "나 미용실에서\n머리 잘랐어.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I cut my hair는\n내가 직접\n자른 말이 돼요.",
+     "props": [
+      "T:cut:red",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "남에게 맡겼다면\nhave를 써요.",
+     "props": [
+      "T:had:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I had my hair cut.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "원하지 않은 일을\n당했을 때도\n같은 모양이에요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I had my bike\nstolen.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "나 자전거를\n도둑맞았어.",
+     "props": [
+      "bulb",
+      "question"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\nhave, 대상,\n그다음 과거분사!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

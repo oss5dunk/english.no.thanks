@@ -1,0 +1,101 @@
+{
+ "title": "밤새 창문 열어 뒀어",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "밤새\n창문을 열어 뒀어.\n영어로는요?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "open을\n동사로만 쓰면\n연 순간이 돼요.",
+     "props": [
+      "T:open:red",
+      "question"
+     ],
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "열린 상태로\n뒀다면\nhave를 써요.",
+     "props": [
+      "T:had:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I had the window\nopen all night.",
+     "props": [
+      "T:have:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "대상 뒤에\n상태를 붙이는\n거예요.",
+     "props": [
+      "book",
+      "bulb"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "Can we have\nthe heater on?",
+     "props": [
+      "T:on:blue",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "히터 켜 놓고\n있어도 될까?",
+     "props": [
+      "bubble",
+      "question"
+     ],
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\nhave, 대상,\n그다음 상태!",
+     "props": [
+      "bulb",
+      "check"
+     ],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}
