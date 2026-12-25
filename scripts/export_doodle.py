@@ -131,7 +131,7 @@ def cut_english(w):
         return None
     if re.sub(r"[^a-z]", "", words[-1].word.lower()).startswith("ok"):
         end, nxt = words[-2].end, words[-1].start
-        t = snap(w, (end + max(end, nxt)) / 2 + 0.02, 0.1)
+        t = max(end, nxt - 0.1)
     else:  # the recognizer often drops a quiet "Okay": cut in the first 0.3 s silence after the last word
         win, quiet, t = SR // 20, 0, None
         for i in range(int(max(0, words[-1].end - 0.2) * SR), len(w) - win, win):
