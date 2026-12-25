@@ -137,7 +137,7 @@ def cut_english(w):
         for i in range(int(max(0, words[-1].end - 0.2) * SR), len(w) - win, win):
             quiet = quiet + 1 if np.sqrt(np.mean(w[i:i + win] ** 2)) < 0.025 else 0
             if quiet == 6:
-                t = (i + win) / SR - 0.02
+                t = max((i + win) / SR - 0.02, words[-1].end + 0.15)
                 break
         if t is None:
             return None
