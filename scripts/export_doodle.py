@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -56,7 +57,7 @@ def lang_of(say):
 
 def run_tts(items, cache):
     cache.mkdir(parents=True, exist_ok=True)
-    jf = cache / "items.json"
+    jf = cache / f"items_{os.getpid()}.json"
     jf.write_text(json.dumps([{"id": i, "text": t, "language": l} for i, t, l in items], ensure_ascii=False), encoding="utf-8")
     venv = Path.home() / ".claude" / "skills" / "qwen3-tts"
     subprocess.run([str(venv / ".venv" / "Scripts" / "python.exe"), str(venv / "scripts" / "tts.py"),
@@ -157,6 +158,10 @@ def main():
         sc["_lang"] = lang
         sc["_id"] = mr.sent_id("dd", si, 0, text if lang == "Korean" else f"{lang}|{text}")
         items.append((sc["_id"], text, lang))
+    for sid, _, _ in items:  # same sentence moved to another scene: reuse its audio
+        old = sorted(cache.glob(f"dd_s*_0_{sid.rsplit('_', 1)[1]}.wav"))
+        if old and not (cache / f"{sid}.wav").exists():
+            shutil.copy2(old[0], cache / f"{sid}.wav")
     run_tts(items, cache)
 
     track = np.zeros(int(LEAD * SR), dtype=np.float32)

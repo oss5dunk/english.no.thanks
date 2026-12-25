@@ -4,6 +4,30 @@
   {
    "beats": [
     {
+     "text": "have 뒤에\n사람을 두고\n동사원형을 붙여요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "그러면\n그 사람에게\n하게 한다는 뜻이에요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "동생한테\n전화하라고 할게.\n영어로는요?",
      "props": [
       "bubble",
@@ -44,18 +68,6 @@
      "props": [
       "T:have:blue",
       "check"
-     ],
-     "pose": "point"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "사람 뒤에는\nto 없이\n동사를 바로 써요.",
-     "props": [
-      "T:to:red",
-      "arrowdown"
      ],
      "pose": "point"
     }

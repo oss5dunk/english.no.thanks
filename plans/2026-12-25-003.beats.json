@@ -4,6 +4,30 @@
   {
    "beats": [
     {
+     "text": "have 뒤에\n대상을 두고\nto를 붙여요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "그러면\n할 일이 있다는\n뜻이 돼요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "써야 할\n보고서가 있어.\n영어로는요?",
      "props": [
       "bubble",
@@ -46,18 +70,6 @@
       "check"
      ],
      "pose": "point"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "뒤에 to를 붙이면\n할 일이\n따라와요.",
-     "props": [
-      "T:to:blue",
-      "arrowright"
-     ],
-     "pose": "pocket"
     }
    ]
   },

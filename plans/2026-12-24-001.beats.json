@@ -4,36 +4,48 @@
   {
    "beats": [
     {
+     "text": "have는\n물건을 가질 때만\n쓰는 말이 아니에요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "무언가의 특징을\n말할 때도\nhave를 써요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "그 특징이 없으면\ndoesn't have를\n써요.",
+     "props": [
+      "T:doesn't:red",
+      "T:have:blue"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "이 가방은\n지퍼가 없어요.\n영어로는요?",
      "props": [
       "bubble",
       "question"
      ],
      "pose": "shrug"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "지퍼가 없다고 하면\nThere is no부터\n시작하기 쉬워요.",
-     "props": [
-      "T:지퍼:red",
-      "question"
-     ],
-     "pose": "shrug"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "이번에도\n전체인 가방을\n먼저 말해요.",
-     "props": [
-      "T:가방:blue",
-      "arrowright"
-     ],
-     "pose": "point"
     }
    ]
   },
@@ -52,25 +64,12 @@
   {
    "beats": [
     {
-     "text": "뜻은 이 가방은\n지퍼가\n없다예요.",
+     "text": "전체인 가방을\n먼저 말하면 돼요.",
      "props": [
-      "book",
-      "bulb"
+      "T:가방:blue",
+      "arrowright"
      ],
-     "pose": "think"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "없는 특징은\ndoesn't have로\n쓰면 돼요.",
-     "say": "없는 특징에는, doesn't have. 이 말을 써요.",
-     "props": [
-      "T:doesn't:red",
-      "T:have:blue"
-     ],
-     "pose": "pocket"
+     "pose": "point"
     }
    ]
   },

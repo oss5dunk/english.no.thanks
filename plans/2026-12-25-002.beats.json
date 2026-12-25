@@ -4,6 +4,30 @@
   {
    "beats": [
     {
+     "text": "have는\n무언가를 내 영역\n안에 두는 말이에요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "경험을\n내 삶 안에 두면\n겪었다가 돼요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "우리 여행\n정말 즐거웠어.\n영어로는요?",
      "props": [
       "bubble",
@@ -46,18 +70,6 @@
       "check"
      ],
      "pose": "point"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "경험도\n내 삶 안에 두는\n거예요.",
-     "props": [
-      "T:had:blue",
-      "bulb"
-     ],
-     "pose": "pocket"
     }
    ]
   },

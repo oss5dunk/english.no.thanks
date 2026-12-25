@@ -4,6 +4,30 @@
   {
    "beats": [
     {
+     "text": "have 뒤에\n대상을 두고\n과거분사를 붙여요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "그러면\n맡기거나 당했다는\n뜻이 돼요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "나 미용실에서\n머리 잘랐어.\n영어로는요?",
      "props": [
       "bubble",
@@ -22,18 +46,6 @@
       "question"
      ],
      "pose": "shrug"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "남에게 맡겼다면\nhave를 써요.",
-     "props": [
-      "T:had:blue",
-      "arrowright"
-     ],
-     "pose": "point"
     }
    ]
   },

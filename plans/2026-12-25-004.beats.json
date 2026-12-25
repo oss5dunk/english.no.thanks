@@ -4,6 +4,30 @@
   {
    "beats": [
     {
+     "text": "have 뒤에\n대상을 두고\n상태를 붙여요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "그러면\n그 상태로 둔다는\n뜻이 돼요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "밤새\n창문을 열어 뒀어.\n영어로는요?",
      "props": [
       "bubble",
@@ -46,18 +70,6 @@
       "check"
      ],
      "pose": "point"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "대상 뒤에\n상태를 붙이는\n거예요.",
-     "props": [
-      "book",
-      "bulb"
-     ],
-     "pose": "pocket"
     }
    ]
   },

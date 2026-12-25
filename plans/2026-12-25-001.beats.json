@@ -4,6 +4,30 @@
   {
    "beats": [
     {
+     "text": "have는\n무언가를 내 영역\n안에 두는 말이에요.",
+     "props": [
+      "T:have:blue",
+      "bulb"
+     ],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "음식을\n몸 안에 두면\n먹다, 마시다가 돼요.",
+     "props": [
+      "T:have:blue",
+      "arrowright"
+     ],
+     "pose": "pocket"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
      "text": "점심 먹었어?\n영어로는요?",
      "props": [
       "bubble",
@@ -28,48 +52,12 @@
   {
    "beats": [
     {
-     "text": "원어민은 have도\n정말 자주 써요.",
-     "props": [
-      "T:have:blue",
-      "arrowright"
-     ],
-     "pose": "point"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
      "text": "Did you have\nlunch?",
      "props": [
       "T:have:blue",
       "check"
      ],
      "pose": "point"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "have는\n내 영역 안에 두는\n그림이에요.",
-     "props": [
-      "T:have:blue",
-      "bulb"
-     ],
-     "pose": "pocket"
-    }
-   ]
-  },
-  {
-   "beats": [
-    {
-     "text": "몸 안에 두면\n먹다, 마시다가\n돼요.",
-     "props": [
-      "book",
-      "bulb"
-     ],
-     "pose": "think"
     }
    ]
   },
