@@ -64,7 +64,8 @@
   {
    "beats": [
     {
-     "text": "없는 특징은\ndoesn't have로\n말하면 돼요.",
+     "text": "없는 특징은\ndoesn't have로\n쓰면 돼요.",
+     "say": "없는 특징에는, doesn't have. 이 말을 써요.",
      "props": [
       "T:doesn't:red",
       "T:have:blue"

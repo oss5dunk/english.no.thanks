@@ -117,6 +117,28 @@ def cut_at_ending(w):
     return out, "FALLBACK (no dummy gap found)"
 
 
+def cut_english(w):
+    """English scenes: the pause before the dummy "Okay" can be too short for cut_at_ending,
+    so find the dummy by word timestamps and cut just before it."""
+    from faster_whisper import WhisperModel
+    global _asr
+    if _asr is None:
+        _asr = WhisperModel("base.en", device="cpu", compute_type="int8")
+    x = np.interp(np.arange(0, len(w), SR / 16000), np.arange(len(w)), w).astype(np.float32)
+    words = [wd for s in _asr.transcribe(x, language="en", word_timestamps=True)[0] for wd in s.words]
+    if len(words) < 2 or not re.sub(r"[^a-z]", "", words[-1].word.lower()).startswith("ok"):
+        return None
+    end, nxt = words[-2].end, words[-1].start
+    t = snap(w, (end + max(end, nxt)) / 2 + 0.02, 0.1)
+    out = w[: int(t * SR)].copy()
+    fo = min(len(out), int(0.06 * SR))
+    out[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
+    return out, f"english cut before dummy at {t:.2f}s"
+
+
+_asr = None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("beats")
@@ -132,6 +154,7 @@ def main():
         lang = lang_of(say)
         text = say + (" Okay." if lang == "English" else DUMMY)
         sc["_say"] = text
+        sc["_lang"] = lang
         sc["_id"] = mr.sent_id("dd", si, 0, text if lang == "Korean" else f"{lang}|{text}")
         items.append((sc["_id"], text, lang))
     run_tts(items, cache)
@@ -142,7 +165,7 @@ def main():
         w = mr.read_wav(str(cache / (sc["_id"] + ".wav")))[0]
         idx = np.where(np.abs(w) > 0.012)[0]
         w = w[max(0, idx[0] - int(0.03 * SR)):] if len(idx) else w
-        w, how = cut_at_ending(w)
+        w, how = (sc["_lang"] == "English" and cut_english(w)) or cut_at_ending(w)
         print(f"  scene {sc['_id']}: {len(w) / SR:.2f}s ({how})")
         t0 = len(track) / SR
         track = np.concatenate([track, w, np.zeros(int(GAP * SR), dtype=np.float32)])
