@@ -127,10 +127,20 @@ def cut_english(w):
         _asr = WhisperModel("base.en", device="cpu", compute_type="int8")
     x = np.interp(np.arange(0, len(w), SR / 16000), np.arange(len(w)), w).astype(np.float32)
     words = [wd for s in _asr.transcribe(x, language="en", word_timestamps=True)[0] for wd in s.words]
-    if len(words) < 2 or not re.sub(r"[^a-z]", "", words[-1].word.lower()).startswith("ok"):
+    if len(words) < 2:
         return None
-    end, nxt = words[-2].end, words[-1].start
-    t = snap(w, (end + max(end, nxt)) / 2 + 0.02, 0.1)
+    if re.sub(r"[^a-z]", "", words[-1].word.lower()).startswith("ok"):
+        end, nxt = words[-2].end, words[-1].start
+        t = snap(w, (end + max(end, nxt)) / 2 + 0.02, 0.1)
+    else:  # the recognizer often drops a quiet "Okay": cut in the first 0.3 s silence after the last word
+        win, quiet, t = SR // 20, 0, None
+        for i in range(int(max(0, words[-1].end - 0.2) * SR), len(w) - win, win):
+            quiet = quiet + 1 if np.sqrt(np.mean(w[i:i + win] ** 2)) < 0.025 else 0
+            if quiet == 6:
+                t = (i + win) / SR - 0.02
+                break
+        if t is None:
+            return None
     out = w[: int(t * SR)].copy()
     fo = min(len(out), int(0.06 * SR))
     out[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)
