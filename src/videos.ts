@@ -23,11 +23,11 @@ export const VIDEOS: readonly VideoEntry[] = [
   },
   {
     name: "2026-12-22-001",
-    thumb: { kicker: "쉬운 영어 60초", line1: "의자 등받이가", line2: "독특해? has!", props: ["T:has:blue", "book"], pose: "point", tagline: "This chair has a unique back" },
+    thumb: { kicker: "쉬운 영어 60초", line1: "물건 특징은", line2: "has!", props: ["T:has:blue", "book"], pose: "point", tagline: "This chair has a unique back" },
   },
   {
     name: "2026-12-22-002",
-    thumb: { kicker: "쉬운 영어 60초", line1: "친구 목소리가", line2: "좋아? has!", props: ["T:has:blue", "check"], pose: "pocket", tagline: "My friend has a nice voice" },
+    thumb: { kicker: "쉬운 영어 60초", line1: "사람 특징도", line2: "has!", props: ["T:has:blue", "check"], pose: "pocket", tagline: "My friend has a nice voice" },
   },
   {
     name: "2026-12-24-001",
