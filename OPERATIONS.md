@@ -47,6 +47,15 @@
 - 이 PC는 fp32 TTS가 RAM 부족으로 segfault(access violation)가 납니다. 먼저 남은 `tts.py` 프로세스와 큰 프로그램을 끄고(여유 RAM 약 7GB 필요), 안 되면 환경변수 `TTS_DTYPE=bfloat16`을 주고 돌립니다. 장면당 2~3분, 한 편 약 25분이 걸립니다.
 - 긴 TTS는 터미널과 분리해서(`Start-Process`) 돌려야 중간에 끊기지 않습니다.
 
+## 클라우드 제작 (PC 없이, 2027-01-03)
+
+- GitHub > Actions > **make-reel** > Run workflow: 유튜브 주소, 편수(1~3), queue(끄면 게시 안 되는 `hold-` 초안).
+- 흐름: Gemini 대본 → 내 목소리 음성 → 듣기 검사(실패 장면 2번까지 다시) → `story` 렌더 → 대기열. 검사 실패·불가면 `hold-`.
+- `hold-<이름>`을 올리려면 릴리스 태그를 `reel-<이름>`으로 바꿉니다.
+- 목소리 샘플: 비공개 저장소 `oss5dunk/english-no-thanks-voice` (읽기 전용 배포 키 `VOICE_DEPLOY_KEY`). Gemini 키: `GEMINI_API_KEY`.
+- 유튜브 주소만 됩니다(인스타 주소 불가). 노션은 자동 갱신되지 않으므로 PC 작업 때 반영합니다.
+- 상세: `docs/superpowers/specs/2027-01-03-cloud-reel-build-design.md`
+
 ## 폴더 구조
 
 ```
