@@ -5,6 +5,7 @@ import type { Beat } from "./Doodle";
 // Thumbnail title: 2 lines, each ~9 Hangul chars or fewer (render fails loudly if too long).
 export type VideoEntry = {
   readonly name: string;
+  readonly style?: "story"; // story = Story.tsx (timeline drawing); default = Doodle
   readonly thumb: {
     readonly kicker: string;
     readonly line1: string;
@@ -56,5 +57,10 @@ export const VIDEOS: readonly VideoEntry[] = [
   {
     name: "2026-12-25-006",
     thumb: { kicker: "쉬운 영어 60초", line1: "맡기고 당하면", line2: "have!", props: ["T:had:blue", "question"], pose: "shrug", tagline: "I had my hair cut." },
+  },
+  {
+    name: "2027-01-03-001",
+    style: "story",
+    thumb: { kicker: "쉬운 영어 60초", line1: "현재완료는 왜", line2: "have일까?", props: [], pose: "point", tagline: "I have charged my phone." },
   },
 ];

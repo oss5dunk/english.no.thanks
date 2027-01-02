@@ -1,0 +1,106 @@
+{
+ "title": "have + p.p. 왜 have일까",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "text": "have 뒤에 과거분사,\n왜 하필 have일까요?",
+     "art": "hook",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "have는\n가지고 있다는\n말이에요.",
+     "art": "carry",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "과거에 생긴 상태를\n지금까지 들고 오는 거예요.",
+     "art": "walk",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I charged my phone.",
+     "art": "past",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "이건 충전했던\n과거의 일만 말해요.",
+     "art": "pastonly",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "I have charged my phone.",
+     "art": "full",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "충전한 상태를\n지금도 가지고 있으니,\n배터리가 든든하겠죠?",
+     "art": "fullnow",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "She has gone home.",
+     "art": "gone",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "집에 갔고,\n그래서 지금 여기 없어요.",
+     "art": "gonenow",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "text": "정리해요.\n지금까지 들고 오면\nhave + 과거분사!",
+     "art": "recap",
+     "props": [],
+     "pose": "point",
+     "say": "정리해요. 지금까지 들고 오면 have, 과거분사!"
+    }
+   ]
+  }
+ ]
+}
