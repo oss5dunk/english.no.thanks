@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "name": "2027-01-03-002",
+  "style": "story",
+  "thumb": {
+   "kicker": "쉬운 영어 60초",
+   "line1": "성격 급하다",
+   "line2": "has 쓰기",
+   "props": [
+    "성격과 억양"
+   ],
+   "pose": "point",
+   "tagline": "He has a short temper."
+  }
+ }
+]

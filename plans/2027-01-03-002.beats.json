@@ -1,0 +1,112 @@
+{
+ "title": "성격 급해요 영어로",
+ "source": "https://www.youtube.com/watch?v=tHORabWF3os",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "word": "has",
+     "load": "성격 표현",
+     "icon": "face",
+     "text": "성격이나 억양을\n말할 때도 has 하나면\n자연스럽게 통해요!",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "word": "has",
+     "load": "성격 급함",
+     "icon": "face",
+     "text": "\"그 사람은 성격이\n참 급해요.\"\n영어로는요?",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "word": "has",
+     "load": "성격 급함",
+     "text": "He has a short temper.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "word": "has",
+     "load": "성격 급함",
+     "icon": "face",
+     "note": "욱하는 성격",
+     "head": "He has a short temper.",
+     "text": "급한 성격을 짧은\n성질로 가지고 있단\n의미예요.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "word": "has",
+     "load": "사투리 억양",
+     "icon": "face",
+     "text": "\"그 사람은 사투리\n억양이 세요.\"\n영어로는요?",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "word": "has",
+     "load": "사투리 억양",
+     "text": "He has a strong accent.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "word": "has",
+     "load": "사투리 억양",
+     "icon": "face",
+     "note": "사투리 억양",
+     "head": "He has a strong accent.",
+     "text": "강한 사투리 억양을\n가지고 있다는 뜻이에요.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "word": "has",
+     "load": "정리하기",
+     "head": "He has + 특징",
+     "text": "정리해요!\n사람의 특징을 다룰 땐\nhas를 써보세요!",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}
