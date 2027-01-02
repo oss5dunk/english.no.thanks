@@ -17,6 +17,14 @@ const SW = 4.5;
 export type Beat = {
   readonly text: string;
   readonly art?: string; // scene drawing id, used by Story.tsx
+  // generic Story.tsx scenes:
+  readonly word?: "have" | "has" | "had";
+  readonly load?: string; // what the word carries
+  readonly icon?: string;
+  readonly note?: string;
+  readonly head?: string; // sentence shown above the drawing
+  readonly frm?: string; // timeline labels
+  readonly to?: string;
   readonly props: readonly string[];
   readonly pose: "point" | "pocket" | "shrug" | "think";
   readonly a: number;

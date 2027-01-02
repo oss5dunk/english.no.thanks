@@ -1,0 +1,100 @@
+{
+ "title": "우리 동네는 맛집이 많아",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "text": "장소에 뭐가 있는지도\nhas로 말할 수 있어요.",
+     "word": "has",
+     "load": "있는 것",
+     "icon": "house",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "text": "우리 동네는\n맛집이 많아.\n영어로는요?",
+     "word": "has",
+     "load": "?",
+     "icon": "house",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "My neighborhood has\na lot of great restaurants.",
+     "word": "has",
+     "load": "restaurants",
+     "icon": "house",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "동네를 주인공으로 두고\n있는 것을 뒤에 놓아요.",
+     "word": "has",
+     "load": "restaurants",
+     "icon": "meal",
+     "note": "맛있겠다!",
+     "head": "My neighborhood has ...",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "This city has\nbeautiful parks.",
+     "word": "has",
+     "load": "parks",
+     "icon": "tree",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "이 도시에는\n아름다운 공원들이\n있어요.",
+     "word": "has",
+     "load": "parks",
+     "icon": "tree",
+     "note": "산책 가자!",
+     "head": "This city has beautiful parks.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "text": "정리해요.\n장소를 먼저,\n있는 것은 has 뒤에!",
+     "word": "has",
+     "load": "있는 것",
+     "head": "장소 + has + 있는 것",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

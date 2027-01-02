@@ -1,0 +1,100 @@
+{
+ "title": "그 드라마 결말이 답답해",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "text": "이야기의 특징도\nhas로 말할 수 있어요.",
+     "word": "has",
+     "load": "특징",
+     "icon": "tv",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "text": "그 드라마는\n결말이 답답해.\n영어로는요?",
+     "word": "has",
+     "load": "?",
+     "icon": "tv",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "That drama has\na frustrating ending.",
+     "word": "has",
+     "load": "ending",
+     "icon": "tv",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "드라마를 주인공으로 두고\n결말을 뒤에 놓아요.",
+     "word": "has",
+     "load": "ending",
+     "icon": "tv",
+     "note": "답답해!",
+     "head": "That drama has ... ending.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "This song has\na sad story.",
+     "word": "has",
+     "load": "story",
+     "icon": "note",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "이 노래는\n이야기가 슬퍼요.",
+     "word": "has",
+     "load": "story",
+     "icon": "note",
+     "note": "뭉클...",
+     "head": "This song has a sad story.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "text": "정리해요.\n작품을 먼저,\n특징은 has 뒤에!",
+     "word": "has",
+     "load": "특징",
+     "head": "작품 + has + 특징",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

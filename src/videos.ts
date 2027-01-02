@@ -63,4 +63,29 @@ export const VIDEOS: readonly VideoEntry[] = [
     style: "story",
     thumb: { kicker: "쉬운 영어 60초", line1: "현재완료는 왜", line2: "have일까?", props: [], pose: "point", tagline: "I have charged my phone." },
   },
+  {
+    name: "2027-01-04-001",
+    style: "story",
+    thumb: { kicker: "쉬운 영어 60초", line1: "had는", line2: "더 옛날?", props: ["had"], pose: "point", tagline: "When I arrived, the movie had started." },
+  },
+  {
+    name: "2027-01-04-002",
+    style: "story",
+    thumb: { kicker: "쉬운 영어 60초", line1: "성격도", line2: "has!", props: ["성격"], pose: "point", tagline: "He has a good sense of humor." },
+  },
+  {
+    name: "2027-01-04-003",
+    style: "story",
+    thumb: { kicker: "쉬운 영어 60초", line1: "물건 성능도", line2: "has!", props: ["성능"], pose: "point", tagline: "My phone has bad battery life." },
+  },
+  {
+    name: "2027-01-04-004",
+    style: "story",
+    thumb: { kicker: "쉬운 영어 60초", line1: "동네 자랑도", line2: "has!", props: ["장소"], pose: "point", tagline: "My neighborhood has great restaurants." },
+  },
+  {
+    name: "2027-01-04-005",
+    style: "story",
+    thumb: { kicker: "쉬운 영어 60초", line1: "결말 얘기도", line2: "has!", props: ["결말"], pose: "point", tagline: "That drama has a frustrating ending." },
+  },
 ];

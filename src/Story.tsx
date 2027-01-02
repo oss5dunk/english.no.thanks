@@ -2,7 +2,7 @@ import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/Gaegu";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import type { DoodleTimeline } from "./Doodle";
+import type { Beat, DoodleTimeline } from "./Doodle";
 
 /* "Story line" style: warm page, hand-drawn timeline, words that are characters.
    `have` walks the line and brings the finished state (a parcel) from the past to now. */
@@ -72,20 +72,20 @@ const Pop: React.FC<{ x: number; y: number; delay?: number; children: React.Reac
   );
 };
 
-const Timeline: React.FC<{ y?: number; draw?: number; past?: boolean; now?: boolean; dim?: "now" | "past" }> = ({ y = LINE_Y, draw = 1, past = true, now = true, dim }) => (
+const Timeline: React.FC<{ y?: number; draw?: number; past?: boolean; now?: boolean; dim?: "now" | "past"; from?: string; to?: string }> = ({ y = LINE_Y, draw = 1, past = true, now = true, dim, from = "과거", to = "지금" }) => (
   <g>
     <Stroke d={wobble(90, y, 990, y, 1)} draw={draw} />
     <Stroke d={`M958 ${y - 24} L994 ${y} L958 ${y + 24}`} draw={draw > 0.95 ? 1 : 0} />
     {past ? (
       <>
         <Stroke d={`M${PAST_X} ${y - 18} V${y + 18}`} />
-        <Label x={PAST_X} y={y + 82} color={dim === "past" ? FADED : INK}>과거</Label>
+        <Label x={PAST_X} y={y + 82} color={dim === "past" ? FADED : INK}>{from}</Label>
       </>
     ) : null}
     {now ? (
       <>
         <Stroke d={`M${NOW_X} ${y - 18} V${y + 18}`} color={dim === "now" ? FADED : SUN} />
-        <Label x={NOW_X} y={y + 82} color={dim === "now" ? FADED : SUN}>지금</Label>
+        <Label x={NOW_X} y={y + 82} color={dim === "now" ? FADED : SUN}>{to}</Label>
       </>
     ) : null}
   </g>
@@ -343,11 +343,114 @@ const ART: Record<StoryArt, React.ReactElement> = {
   recap: <Recap />,
 };
 
+/* ---------------- generic scenes, driven by beat fields (word, load, icon, ...) ---------------- */
+
+const ICONS: Record<string, React.ReactElement> = {
+  face: (
+    <g>
+      <circle r={105} fill="#fdeccb" stroke={INK} strokeWidth={8} />
+      <circle cx={-38} cy={-22} r={11} fill={INK} />
+      <circle cx={38} cy={-22} r={11} fill={INK} />
+      <Stroke d="M-48 28 Q0 82 48 28" w={9} />
+    </g>
+  ),
+  phone: <Phone level={0.15} />,
+  house: (
+    <g transform="translate(0 100)">
+      <House />
+    </g>
+  ),
+  laptop: (
+    <g>
+      <rect x={-120} y={-95} width={240} height={160} rx={14} fill="#fff" stroke={INK} strokeWidth={8} />
+      <Stroke d="M-160 95 H160 L130 65 H-130 Z" w={8} fill="#e8e4da" />
+    </g>
+  ),
+  tv: (
+    <g>
+      <rect x={-135} y={-90} width={270} height={180} rx={20} fill="#e6f0ff" stroke={INK} strokeWidth={8} />
+      <Stroke d="M-50 -135 L0 -90 L50 -135" w={7} />
+      <Stroke d="M-28 -38 L38 0 L-28 38 Z" w={8} fill="#fff" />
+    </g>
+  ),
+  meal: (
+    <g>
+      <Stroke d="M-130 0 Q-110 100 0 100 Q110 100 130 0 Z" w={8} fill="#fff" />
+      <Stroke d="M-105 0 Q-70 -70 0 -55 Q70 -75 105 0" w={8} fill="#fdeccb" />
+      <Stroke d="M-40 -90 q-20 -22 0 -44 M30 -90 q-20 -22 0 -44" color={FADED} w={7} />
+    </g>
+  ),
+  tree: (
+    <g>
+      <Stroke d="M0 110 V10" w={16} />
+      <circle cy={-35} r={85} fill="#cdeac4" stroke={INK} strokeWidth={8} />
+    </g>
+  ),
+  note: (
+    <g>
+      <Stroke d="M-40 60 V-100 L80 -125 V35" w={11} />
+      <ellipse cx={-72} cy={62} rx={36} ry={28} fill={INK} />
+      <ellipse cx={48} cy={38} rx={36} ry={28} fill={INK} />
+    </g>
+  ),
+};
+
+const Head: React.FC<{ text: string; load?: string }> = ({ text, load }) => {
+  const parts = text.split(new RegExp(`(\\bha(?:ve|s|d)\\b${load && /^[a-z ]+$/i.test(load) ? `|${load}` : ""})`, "g"));
+  return (
+    <text x={540} y={420} textAnchor="middle" fontFamily={fontFamily} fontWeight={700} fontSize={Math.min(90, Math.floor(1900 / Math.max(1, text.length)))}>
+      {parts.map((t, i) => (
+        <tspan key={i} fill={/^ha(ve|s|d)$/.test(t) ? TEAL : t === load ? PLUM : INK}>{t}</tspan>
+      ))}
+    </text>
+  );
+};
+
+const parcelWidth = (t: string) => Math.max(230, t.length * 40 + 40);
+
+const Generic: React.FC<{ beat: Beat }> = ({ beat }) => {
+  const { art, word = "have", load = "p.p.", icon, note, head, frm, to } = beat;
+  const timed = Boolean(frm || to);
+  const walks = art === "walk" || art === "say" || art === "hook" || art === "ask";
+  const start = timed ? PAST_X : 220;
+  const end = timed ? NOW_X : 700;
+  const slid = useSlide(start, end, 6, 44);
+  const x = walks ? slid : end;
+  return (
+    <g>
+      {head ? <Head text={head} load={load} /> : null}
+      <Timeline past={timed} now={timed} from={frm} to={to} />
+      {timed ? <Stroke d={wobble(PAST_X, LINE_Y, Math.max(x, PAST_X + 1), LINE_Y, 1)} color={TEAL} w={13} /> : null}
+      <g transform={`translate(${x} ${LINE_Y - 8})`}>
+        <Walker word={word} walking={x > start && x < end} happy={art !== "ask"} carry={<Parcel word={load} w={parcelWidth(load)} />} />
+      </g>
+      {icon ? (
+        <Pop x={250} y={timed ? 590 : 680} delay={10}>
+          <g transform={timed ? "scale(0.75)" : undefined}>{ICONS[icon]}</g>
+        </Pop>
+      ) : null}
+      {art === "ask" ? (
+        <Pop x={800} y={600} delay={18}>
+          <Label x={0} y={0} size={200} color={SUN}>?</Label>
+        </Pop>
+      ) : null}
+      {note ? (
+        <Pop x={700} y={560} delay={14}>
+          <rect x={-170} y={-66} width={340} height={100} rx={40} fill="#fff" stroke={SUN} strokeWidth={8} />
+          <Label x={0} y={4} size={60}>{note}</Label>
+        </Pop>
+      ) : null}
+    </g>
+  );
+};
+
+const GENERIC = new Set(["walk", "say", "done", "tip", "ask", "recap", "hook"]);
+
 /* ---------------- subtitle under the drawing ---------------- */
 
 const colorWords = (text: string): React.ReactNode =>
-  text.split(/(have|has|charged|gone|과거분사)/g).map((t, i) => {
-    const color = t === "have" || t === "has" ? TEAL : t === "charged" || t === "gone" || t === "과거분사" ? PLUM : undefined;
+  text.split(/(have|has|had|charged|gone|started|made|과거분사)/g).map((t, i) => {
+    const color = t === "have" || t === "has" || t === "had" ? TEAL : ["charged", "gone", "started", "made", "과거분사"].includes(t) ? PLUM : undefined;
     return color ? <span key={i} style={{ color }}>{t}</span> : t;
   });
 
@@ -396,7 +499,7 @@ export const Story: React.FC<{ readonly timeline: DoodleTimeline | null }> = ({ 
         return (
           <Sequence key={i} name={`Beat ${i + 1} ${b.art}`} from={starts[i]} durationInFrames={Math.max(1, end - starts[i])} premountFor={fps}>
             <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
-              {ART[b.art as StoryArt]}
+              {b.word && GENERIC.has(b.art ?? "") ? <Generic beat={b} /> : ART[b.art as StoryArt]}
             </svg>
             <Subtitle text={b.text} />
           </Sequence>
@@ -409,7 +512,7 @@ export const Story: React.FC<{ readonly timeline: DoodleTimeline | null }> = ({ 
 
 /* ---------------- cover image ---------------- */
 
-export const StoryThumb: React.FC<{ readonly line1: string; readonly line2: string; readonly tagline: string }> = ({ line1, line2, tagline }) => (
+export const StoryThumb: React.FC<{ readonly line1: string; readonly line2: string; readonly tagline: string; readonly props: readonly string[] }> = ({ line1, line2, tagline, props }) => (
   <AbsoluteFill style={{ backgroundColor: BG, fontFamily }}>
     <div style={{ position: "absolute", top: 330, left: 0, right: 0, textAlign: "center", fontWeight: 700, lineHeight: 1.2 }}>
       <div style={{ fontSize: 120, color: INK }}>{line1}</div>
@@ -420,11 +523,11 @@ export const StoryThumb: React.FC<{ readonly line1: string; readonly line2: stri
         <Timeline />
         <Stroke d={wobble(PAST_X, LINE_Y, NOW_X, LINE_Y, 1)} color={TEAL} w={13} />
         <g transform={`translate(540 ${LINE_Y - 8}) scale(1.3)`}>
-          <Walker carry={<Parcel word="p.p." w={230} />} />
+          <Walker word={line2.startsWith("has") ? "has" : line2.startsWith("had") || line1.startsWith("had") ? "had" : "have"} carry={<Parcel word={props[0] ?? "p.p."} w={230} />} />
         </g>
       </g>
     </svg>
-    <div style={{ position: "absolute", top: 1400, left: 0, right: 0, textAlign: "center", fontSize: 72, fontWeight: 700, color: INK }}>
+    <div style={{ position: "absolute", top: 1400, left: 0, right: 0, textAlign: "center", fontSize: Math.min(72, Math.floor(1900 / tagline.length)), fontWeight: 700, color: INK }}>
       <span style={{ background: "linear-gradient(transparent 55%, #ffe08a 55%)", padding: "0 14px" }}>{tagline}</span>
     </div>
   </AbsoluteFill>

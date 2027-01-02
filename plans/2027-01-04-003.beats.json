@@ -1,0 +1,100 @@
+{
+ "title": "배터리가 빨리 닳아",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "text": "물건의 성능도\nhas로 말할 수 있어요.",
+     "word": "has",
+     "load": "성능",
+     "icon": "phone",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "text": "내 폰은\n배터리가 오래 못 가.\n영어로는요?",
+     "word": "has",
+     "load": "?",
+     "icon": "phone",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "My phone has\nbad battery life.",
+     "word": "has",
+     "load": "battery",
+     "icon": "phone",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "폰을 주인공으로 두고\n성능을 뒤에 놓아요.",
+     "word": "has",
+     "load": "battery",
+     "icon": "phone",
+     "note": "또 방전!",
+     "head": "My phone has bad battery life.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "This laptop has\na very quiet fan.",
+     "word": "has",
+     "load": "quiet fan",
+     "icon": "laptop",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "이 노트북은\n팬 소리가\n아주 조용해요.",
+     "word": "has",
+     "load": "quiet fan",
+     "icon": "laptop",
+     "note": "조용~",
+     "head": "This laptop has a very quiet fan.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "text": "정리해요.\n물건을 먼저,\n성능은 has 뒤에!",
+     "word": "has",
+     "load": "성능",
+     "head": "물건 + has + 성능",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

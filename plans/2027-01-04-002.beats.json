@@ -1,0 +1,100 @@
+{
+ "title": "걔 유머감각 좋아",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "text": "성격을 말할 때도\nhas를 쓸 수 있어요.",
+     "word": "has",
+     "load": "성격",
+     "icon": "face",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "text": "걔 유머감각 좋아.\n영어로는요?",
+     "word": "has",
+     "load": "?",
+     "icon": "face",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "He has a good\nsense of humor.",
+     "word": "has",
+     "load": "humor",
+     "icon": "face",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "유머감각을\n가지고 있다고\n말하는 거예요.",
+     "word": "has",
+     "load": "humor",
+     "icon": "face",
+     "note": "웃겨!",
+     "head": "He has a good sense of humor.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "She has a lot of\npatience.",
+     "word": "has",
+     "load": "patience",
+     "icon": "face",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "그 사람은\n참을성이 많아요.",
+     "word": "has",
+     "load": "patience",
+     "icon": "face",
+     "note": "안 화남!",
+     "head": "She has a lot of patience.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "text": "정리해요.\n사람을 먼저,\n성격은 has 뒤에!",
+     "word": "has",
+     "load": "성격",
+     "head": "사람 + has + 성격",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "title": "had + p.p.는 아주 옛날일까",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "text": "had 뒤에 과거분사,\n아주 옛날 얘기일까요?",
+     "word": "had",
+     "load": "과거분사",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "walk",
+     "text": "had는 그때까지\n들고 오는 말이에요.",
+     "word": "had",
+     "load": "p.p.",
+     "to": "그때",
+     "frm": "더 먼저",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "When I arrived,\nthe movie had started.",
+     "word": "had",
+     "load": "started",
+     "to": "도착",
+     "frm": "시작",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "내가 도착했을 때\n영화는 이미\n시작한 상태였어요.",
+     "word": "had",
+     "load": "started",
+     "to": "도착",
+     "frm": "시작",
+     "icon": "tv",
+     "note": "이미 시작!",
+     "head": "the movie had started",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "text": "When I woke up,\nmy dad had made breakfast.",
+     "word": "had",
+     "load": "made",
+     "to": "기상",
+     "frm": "아침 준비",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "text": "일어나 보니\n아빠가 아침을\n차려 두셨어요.",
+     "word": "had",
+     "load": "made",
+     "to": "기상",
+     "frm": "아침 준비",
+     "icon": "meal",
+     "note": "벌써 차림!",
+     "head": "my dad had made breakfast",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "tip",
+     "text": "아주 옛날이 아니라,\n기준보다 먼저면 돼요.",
+     "word": "had",
+     "load": "p.p.",
+     "to": "기준",
+     "frm": "더 먼저",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "text": "정리해요.\n그때까지 들고 오면\nhad + 과거분사!",
+     "word": "had",
+     "load": "p.p.",
+     "to": "그때",
+     "frm": "더 먼저",
+     "head": "had + p.p.",
+     "props": [],
+     "pose": "point",
+     "say": "정리해요. 그때까지 들고 오면 had, 과거분사!"
+    }
+   ]
+  }
+ ]
+}
