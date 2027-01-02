@@ -216,7 +216,7 @@ def main():
 
     pub = REPO / "public"
     raw = cache / f"{a.name}_raw.wav"
-    mr.write_wav(str(raw), track)
+    mr.write_wav(str(raw), mr.clean_voice(track))
     voice = cache / f"{a.name}_voice.wav"
     subprocess.run([mr.ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(raw), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar", "48000", "-ac", "1", str(voice)], check=True)
