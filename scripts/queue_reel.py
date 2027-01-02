@@ -19,6 +19,7 @@ from media_paths import DRAFTS, GH_REPO, READY
 ap = argparse.ArgumentParser()
 ap.add_argument("name")
 ap.add_argument("--version", type=int, help="take number (default: latest)")
+ap.add_argument("--hold", action="store_true", help="upload as hold-<name>: kept as a draft, never posted")
 a = ap.parse_args()
 
 d = DRAFTS / a.name
@@ -43,7 +44,7 @@ if (d / "thumbnail.png").is_file():
     shutil.copy2(d / "thumbnail.png", thumb)
     files.append(thumb)
 
-tag = f"reel-{a.name}"
+tag = f"{'hold' if a.hold else 'reel'}-{a.name}"
 p = subprocess.run(["gh", "release", "create", tag, *map(str, files), "--repo", GH_REPO, "--draft",
                     "--title", f"queued {a.name}", "--notes", "Queued for Instagram (draft = not public)."],
                    capture_output=True, text=True, encoding="utf-8")

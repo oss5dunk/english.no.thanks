@@ -29,12 +29,15 @@ from pathlib import Path
 
 import numpy as np
 
-SKILL = Path.home() / ".claude" / "skills" / "youtube-to-reels"
-sys.path.insert(0, str(SKILL / "scripts"))
-import make_reel as mr  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reel_audio as mr  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
+# Voice sample and TTS interpreter: local skill folders by default, env vars in the cloud build.
+_SKILLS = Path.home() / ".claude" / "skills"
+REF_AUDIO = Path(os.environ.get("REF_AUDIO") or _SKILLS / "youtube-to-reels" / "assets" / "ref_voice.wav")
+REF_TEXT = Path(os.environ.get("REF_TEXT") or _SKILLS / "youtube-to-reels" / "assets" / "ref_voice.txt")
+TTS_PYTHON = os.environ.get("TTS_PYTHON") or str(_SKILLS / "qwen3-tts" / ".venv" / "Scripts" / "python.exe")
 FPS = mr.FPS
 SR = mr.SR
 LEAD, TAIL = 0.3, 1.2
@@ -59,9 +62,8 @@ def run_tts(items, cache):
     cache.mkdir(parents=True, exist_ok=True)
     jf = cache / f"items_{os.getpid()}.json"
     jf.write_text(json.dumps([{"id": i, "text": t, "language": l} for i, t, l in items], ensure_ascii=False), encoding="utf-8")
-    venv = Path.home() / ".claude" / "skills" / "qwen3-tts"
-    subprocess.run([str(venv / ".venv" / "Scripts" / "python.exe"), str(venv / "scripts" / "tts.py"),
-                    "--ref-audio", str(SKILL / "assets" / "ref_voice.wav"), "--ref-text-file", str(SKILL / "assets" / "ref_voice.txt"),
+    subprocess.run([TTS_PYTHON, str(REPO / "scripts" / "tts.py"),
+                    "--ref-audio", str(REF_AUDIO), "--ref-text-file", str(REF_TEXT),
                     "--items", str(jf), "--outdir", str(cache)], check=True,
                    env=dict(os.environ, PYTHONIOENCODING="utf-8"))
 
@@ -173,6 +175,9 @@ def main():
         if old and not (cache / f"{sid}.wav").exists():
             shutil.copy2(old[0], cache / f"{sid}.wav")
     run_tts(items, cache)
+
+    # which cached take each scene used, so a failed listening check can redo just those
+    (cache / f"{a.name}_scenes.json").write_text(json.dumps([sc["_id"] for sc in plan["scenes"]]), encoding="utf-8")
 
     track = np.zeros(int(LEAD * SR), dtype=np.float32)
     beats = []

@@ -9,6 +9,7 @@ the reel is queued/posted or after a few days. The caption lives next to the tak
 media/drafts/<name>/caption.txt (write it by hand or copy an earlier one).
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -28,7 +29,7 @@ taken = [int(m.group(1)) for f in d.glob("v*.mp4") if (m := re.fullmatch(r"v(\d+
 out = d / f"v{max(taken, default=0) + 1}.mp4"
 
 def run(*args):
-    r = subprocess.run(["npx", "remotion", *args], cwd=REPO, shell=True)
+    r = subprocess.run(["npx", "remotion", *args], cwd=REPO, shell=os.name == "nt")
     if r.returncode != 0:
         sys.exit(f"remotion failed: {' '.join(args)}")
 

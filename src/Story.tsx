@@ -8,7 +8,7 @@ import type { Beat, DoodleTimeline } from "./Doodle";
    `have` walks the line and brings the finished state (a parcel) from the past to now. */
 
 const { fontFamily } = loadFont("normal", { weights: ["700"], subsets: ["korean", "latin"] });
-const SUB_FONT = "'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif";
+const SUB_FONT = "'Malgun Gothic', 'Apple SD Gothic Neo', 'NanumGothic', sans-serif";
 
 const BG = "#fffaf0";
 const INK = "#2b2a33";
@@ -512,11 +512,15 @@ export const Story: React.FC<{ readonly timeline: DoodleTimeline | null }> = ({ 
 
 /* ---------------- cover image ---------------- */
 
+// Shrink a title line so it stays on one row (Hangul ~0.95em, latin ~0.55em).
+const fit = (t: string, max: number): number =>
+  Math.min(max, Math.floor(960 / [...t].reduce((w, c) => w + (c === " " ? 0.3 : /[ㄱ-힣]/.test(c) ? 0.95 : 0.55), 0)));
+
 export const StoryThumb: React.FC<{ readonly line1: string; readonly line2: string; readonly tagline: string; readonly props: readonly string[] }> = ({ line1, line2, tagline, props }) => (
   <AbsoluteFill style={{ backgroundColor: BG, fontFamily }}>
     <div style={{ position: "absolute", top: 330, left: 0, right: 0, textAlign: "center", fontWeight: 700, lineHeight: 1.2 }}>
-      <div style={{ fontSize: 120, color: INK }}>{line1}</div>
-      <div style={{ fontSize: 170, color: TEAL }}>{line2}</div>
+      <div style={{ fontSize: fit(line1, 120), color: INK }}>{line1}</div>
+      <div style={{ fontSize: fit(line2, 170), color: TEAL }}>{line2}</div>
     </div>
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute" }}>
       <g transform="translate(0 260)">

@@ -1,0 +1,9 @@
+qwen-tts==0.1.1
+transformers==4.57.3
+accelerate==1.12.0
+numpy
+soundfile
+librosa
+faster-whisper==1.2.1
+google-genai==2.29.0
+imageio-ffmpeg
