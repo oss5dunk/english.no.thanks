@@ -73,8 +73,9 @@ jobs:
           if [ "$REEL_QUEUE" = "true" ]; then args+=(--queue); fi
           python scripts/cloud_build.py "${args[@]}"
           if [ -f media/build-report.md ]; then cat media/build-report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      # Only after a successful build: a script saved for a reel that was never made
+      # would count as "already covered" next time.
       - name: Save scripts
-        if: always()
         run: |
           rm -rf assets-private
           git config user.name "github-actions[bot]"

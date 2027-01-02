@@ -215,6 +215,7 @@ def main():
     env = np.convolve(np.clip(env / (p * 1.1), 0, 1), [0.25, 0.5, 0.25], mode="same")
 
     pub = REPO / "public"
+    pub.mkdir(exist_ok=True)  # its files are git-ignored, so a fresh checkout has no folder
     raw = cache / f"{a.name}_raw.wav"
     mr.write_wav(str(raw), mr.clean_voice(track))
     voice = cache / f"{a.name}_voice.wav"
