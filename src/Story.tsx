@@ -91,6 +91,9 @@ const Timeline: React.FC<{ y?: number; draw?: number; past?: boolean; now?: bool
   </g>
 );
 
+// Rough text width in ems: Hangul ~0.95, latin ~0.55.
+const emWidth = (t: string): number => [...t].reduce((w, c) => w + (c === " " ? 0.3 : /[ㄱ-힣]/.test(c) ? 0.95 : 0.55), 0);
+
 /* ---------------- characters ---------------- */
 
 /** The word `have` as a little walker holding whatever it carries above its head. Origin = feet. */
@@ -406,7 +409,7 @@ const Head: React.FC<{ text: string; load?: string }> = ({ text, load }) => {
   );
 };
 
-const parcelWidth = (t: string) => Math.max(230, t.length * 40 + 40);
+const parcelWidth = (t: string) => Math.max(230, Math.ceil(emWidth(t) * 74) + 60);
 
 const Generic: React.FC<{ beat: Beat }> = ({ beat }) => {
   const { art, word = "have", load = "p.p.", icon, note, head, frm, to } = beat;
@@ -512,9 +515,8 @@ export const Story: React.FC<{ readonly timeline: DoodleTimeline | null }> = ({ 
 
 /* ---------------- cover image ---------------- */
 
-// Shrink a title line so it stays on one row (Hangul ~0.95em, latin ~0.55em).
-const fit = (t: string, max: number): number =>
-  Math.min(max, Math.floor(960 / [...t].reduce((w, c) => w + (c === " " ? 0.3 : /[ㄱ-힣]/.test(c) ? 0.95 : 0.55), 0)));
+// Shrink a title line so it stays on one row.
+const fit = (t: string, max: number): number => Math.min(max, Math.floor(960 / emWidth(t)));
 
 export const StoryThumb: React.FC<{ readonly line1: string; readonly line2: string; readonly tagline: string; readonly props: readonly string[] }> = ({ line1, line2, tagline, props }) => (
   <AbsoluteFill style={{ backgroundColor: BG, fontFamily }}>
