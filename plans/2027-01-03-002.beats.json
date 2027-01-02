@@ -1,0 +1,113 @@
+{
+ "title": "어깨 넓다, 억양 있다",
+ "source": "https://www.youtube.com/watch?v=tHORabWF3os",
+ "scenes": [
+  {
+   "beats": [
+    {
+     "art": "hook",
+     "word": "has",
+     "load": "외모·말투",
+     "icon": "face",
+     "text": "사람의 신체나 말투 특징은\nHe, She has 문장 하나로\n쉽고 자연스럽게 말해요!",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "word": "has",
+     "load": "어깨 넓다",
+     "icon": "face",
+     "text": "\"그 사람 어깨가 넓어요\"\n영어로는요?",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "word": "has",
+     "load": "넓은 어깨",
+     "text": "He has broad shoulders.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "word": "has",
+     "load": "어깨 넓다",
+     "icon": "face",
+     "note": "직역 대신!",
+     "head": "He has broad shoulders.",
+     "text": "Shoulders are wide 대신\nHe has broad shoulders라고\n말하는 게 원어민 표현이에요.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "ask",
+     "word": "has",
+     "load": "억양 특이하다",
+     "icon": "face",
+     "text": "\"그 사람 억양이 특이해요\"\n영어로는요?",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "say",
+     "word": "has",
+     "load": "특이한 억양",
+     "text": "He has a unique accent.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "done",
+     "word": "has",
+     "load": "말투 특징",
+     "icon": "face",
+     "note": "has + 억양",
+     "head": "He has a unique accent.",
+     "text": "사투리나 말투 특징도\nhas a unique accent처럼\nhas 뒤에 명사만 붙이면 돼요.",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "art": "recap",
+     "word": "has",
+     "load": "총정리",
+     "icon": "face",
+     "head": "He has + 외모/말투 특징",
+     "text": "정리해요!\n사람의 신체나 말투 특징은\nHe has + 명사로 말해보세요!",
+     "props": [],
+     "pose": "point"
+    }
+   ]
+  }
+ ]
+}
