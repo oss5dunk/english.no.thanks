@@ -43,6 +43,7 @@
 - 장면 사이 무음 `GAP`은 0.65초(`export_doodle.py`), 대본은 한 문장에 한 장면으로 씁니다.
 - 영어 발음: 영어를 한글 발음으로 적지 않습니다. 화면 글자 그대로 두면 `export_doodle.py`가 영어만 있는 장면은 English, 섞인 장면은 Auto로 생성합니다 (2026-12-25).
 - 썸네일(`DoodleThumb`): 밝은 회색 배경 + 검정 첫 줄(상황) + 빨강 둘째 줄(have 쓰임) + 노란 밑줄 예문.
+- 화면 스타일 두 가지: 기본 `Doodle.tsx`(캐릭터 선생님), `src/videos.ts`에 `style: "story"`를 주면 `Story.tsx`(타임라인, 단어 캐릭터, 그림 아래 자막; 2027-01-03). story는 beat마다 `art` 값으로 장면 그림을 고릅니다.
 - 이 PC는 fp32 TTS가 RAM 부족으로 segfault(access violation)가 납니다. 먼저 남은 `tts.py` 프로세스와 큰 프로그램을 끄고(여유 RAM 약 7GB 필요), 안 되면 환경변수 `TTS_DTYPE=bfloat16`을 주고 돌립니다. 장면당 2~3분, 한 편 약 25분이 걸립니다.
 - 긴 TTS는 터미널과 분리해서(`Start-Process`) 돌려야 중간에 끊기지 않습니다.
 

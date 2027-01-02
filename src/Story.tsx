@@ -291,10 +291,10 @@ const Gone: React.FC<{ now?: boolean }> = ({ now }) => {
   return (
     <g>
       {now ? <Sentence y={420} parts={[["She ", INK], ["has ", TEAL], ["gone", PLUM], [" home.", INK]]} /> : null}
-      <g transform={`translate(190 ${now ? 750 : 720}) scale(0.9)`}>
+      <g transform={`translate(190 620) scale(0.8)`}>
         <House />
       </g>
-      <g transform={`translate(${now ? 340 : friend} 750) scale(${now ? 0.55 : 0.8})`}>
+      <g transform={`translate(${now ? 340 : friend} 620) scale(${now ? 0.55 : 0.7})`}>
         <Friend walking={!now && friend > 351} />
       </g>
       <Timeline />
